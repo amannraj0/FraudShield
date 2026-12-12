@@ -1,0 +1,6 @@
+# Generated artefacts: keep them out of GitHub's language statistics
+reports/** linguist-generated=true
+serving_model/** linguist-generated=true
+mlops/** linguist-generated=true
+deploy/grafana/dashboards/*.json linguist-generated=true
+requirements/*.txt linguist-generated=true
