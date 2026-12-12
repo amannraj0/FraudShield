@@ -1,4 +1,4 @@
-artifact_path: file:///mlops/artifacts/models/m-d6b5061bb12b4d77a0b98c27fe652252/artifacts
+artifact_path: file:///mlops/artifacts/models/m-bda63c139eb3429bb973de0c94a229c9/artifacts
 flavors:
   lightgbm:
     code: null
@@ -7,21 +7,21 @@ flavors:
     model_class: lightgbm.basic.Booster
     serialization_format: skops
     skops_trusted_types:
-    - collections.OrderedDict
-    - lightgbm.sklearn.LGBMRegressor
     - lightgbm.basic.Booster
     - lightgbm.sklearn.LGBMClassifier
+    - collections.OrderedDict
+    - lightgbm.sklearn.LGBMRegressor
   python_function:
     data: model.lgb
     env:
       conda: conda.yaml
       virtualenv: python_env.yaml
     loader_module: mlflow.lightgbm
-    python_version: 3.12.3
+    python_version: 3.12.16
 mlflow_version: 3.18.1
-model_id: m-d6b5061bb12b4d77a0b98c27fe652252
+model_id: m-bda63c139eb3429bb973de0c94a229c9
 model_size_bytes: 237998
-model_uuid: m-d6b5061bb12b4d77a0b98c27fe652252
+model_uuid: m-bda63c139eb3429bb973de0c94a229c9
 prompts: null
-run_id: 2517a6b694d34b87893447faf29009b6
-utc_time_created: '2026-12-12 19:44:48.566193'
+run_id: 1d23be8735a24f2f8233b5b03f441a20
+utc_time_created: '2026-12-12 20:09:14.019762'

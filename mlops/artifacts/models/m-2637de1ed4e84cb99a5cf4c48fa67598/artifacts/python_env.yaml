@@ -1,4 +1,4 @@
-python: 3.12.3
+python: 3.12.16
 build_dependencies:
 - pip
 - setuptools

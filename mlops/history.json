@@ -1,24 +1,24 @@
 [
   {
-    "at": "2026-12-12T19:44:50+00:00",
+    "at": "2026-12-12T20:09:16+00:00",
     "kind": "trained",
     "version": 1,
     "scenario": "initial",
-    "run_id": "2517a6b694d34b87893447faf29009b6",
+    "run_id": "1d23be8735a24f2f8233b5b03f441a20",
     "gate_pr_auc": 0.8746,
     "baseline_pr_auc": 0.847456,
     "train_rows": 170884,
     "train_frauds": 295
   },
   {
-    "at": "2026-12-12T19:44:50+00:00",
+    "at": "2026-12-12T20:09:16+00:00",
     "kind": "gate",
     "version": 1,
     "against": null,
     "passed": true,
     "reasons": [
       "first model: PR-AUC 0.875 clears the floor 0.70",
-      "p99 latency 0.059 ms is within 10.0 ms"
+      "p99 latency 0.056 ms is within 10.0 ms"
     ],
     "challenger_pr_auc": 0.8746,
     "champion_pr_auc": null,
@@ -26,16 +26,16 @@
     "champion_recall": null,
     "window_rows": 34177,
     "window_frauds": 59,
-    "p99_ms": 0.0586
+    "p99_ms": 0.0562
   },
   {
-    "at": "2026-12-12T19:44:51+00:00",
+    "at": "2026-12-12T20:09:17+00:00",
     "kind": "promoted",
     "version": 1,
     "previous": null
   },
   {
-    "at": "2026-12-12T19:45:10+00:00",
+    "at": "2026-12-12T20:09:38+00:00",
     "kind": "drift",
     "production_version": 1,
     "normal_share": 0.0,
@@ -60,7 +60,7 @@
     "retrain": true
   },
   {
-    "at": "2026-12-12T19:45:10+00:00",
+    "at": "2026-12-12T20:09:38+00:00",
     "kind": "retrain_triggered",
     "reasons": [
       "data drift: 21% of inputs drifted (alert at 15%)",
@@ -68,18 +68,18 @@
     ]
   },
   {
-    "at": "2026-12-12T19:45:24+00:00",
+    "at": "2026-12-12T20:09:52+00:00",
     "kind": "trained",
     "version": 2,
     "scenario": "retrain",
-    "run_id": "50e1fd0c54ad4729970c8fe0505c1102",
+    "run_id": "4972cf2a776542cd85f07ce69a92443b",
     "gate_pr_auc": 0.788669,
     "baseline_pr_auc": 0.410005,
     "train_rows": 251484,
     "train_frauds": 452
   },
   {
-    "at": "2026-12-12T19:45:24+00:00",
+    "at": "2026-12-12T20:09:52+00:00",
     "kind": "gate",
     "version": 2,
     "against": 1,
@@ -87,7 +87,7 @@
     "reasons": [
       "PR-AUC 0.789 beats production 0.321 (+0.467)",
       "recall 1.00 vs production 0.58",
-      "p99 latency 0.138 ms is within 10.0 ms"
+      "p99 latency 0.123 ms is within 10.0 ms"
     ],
     "challenger_pr_auc": 0.788669,
     "champion_pr_auc": 0.32119,
@@ -95,10 +95,10 @@
     "champion_recall": 0.580645,
     "window_rows": 25633,
     "window_frauds": 31,
-    "p99_ms": 0.1384
+    "p99_ms": 0.1233
   },
   {
-    "at": "2026-12-12T19:45:32+00:00",
+    "at": "2026-12-12T20:09:56+00:00",
     "kind": "canary",
     "version": 2,
     "share": 0.2,
@@ -106,12 +106,12 @@
     "errors": 0,
     "served_by_candidate": 589,
     "served_by_production": 2411,
-    "candidate_p99_ms": 0.544,
+    "candidate_p99_ms": 0.448,
     "healthy": true,
-    "api_p99_ms": 0.521
+    "api_p99_ms": 0.388
   },
   {
-    "at": "2026-12-12T19:45:33+00:00",
+    "at": "2026-12-12T20:09:57+00:00",
     "kind": "promoted",
     "version": 2,
     "previous": 1
