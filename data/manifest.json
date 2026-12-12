@@ -1,0 +1,12 @@
+{
+  "name": "Credit Card Fraud Detection (ULB Machine Learning Group)",
+  "description": "Transactions made by European cardholders over two days in September 2013. V1-V28 are PCA components; Time is seconds since the first transaction; Amount is the transaction amount; Class is 1 for fraud.",
+  "url": "https://raw.githubusercontent.com/nsethi31/Kaggle-Data-Credit-Card-Fraud-Detection/master/creditcard.csv",
+  "original_source": "https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud",
+  "license": "Open Database License (ODbL) v1.0",
+  "citation": "Dal Pozzolo, Caelen, Johnson, Bontempi. Calibrating Probability with Undersampling for Unbalanced Classification. IEEE SSCI 2015.",
+  "sha256": "33a178be65174943a07d1736acf5898f6c8e1fa80950dbbe598c17eda968ec59",
+  "bytes": 102634230,
+  "rows": 284807,
+  "frauds": 492
+}

@@ -1,0 +1,4 @@
+-r pipeline.in
+pytest
+ruff
+httpx

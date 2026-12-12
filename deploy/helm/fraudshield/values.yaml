@@ -1,0 +1,24 @@
+image:
+  repository: ghcr.io/amannraj0/fraudshield
+  tag: latest
+  pullPolicy: IfNotPresent
+replicaCount: 2
+# single | shadow | canary  (canary sends canaryShare of traffic to the candidate model)
+routing:
+  mode: shadow
+  canaryShare: 0.1
+resources:
+  requests: { cpu: 100m, memory: 192Mi }
+  limits: { cpu: "1", memory: 512Mi }
+service:
+  type: ClusterIP
+  port: 80
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 70
+podAnnotations:
+  prometheus.io/scrape: "true"
+  prometheus.io/path: /metrics
+  prometheus.io/port: "8000"

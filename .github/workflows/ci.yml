@@ -1,0 +1,88 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions:
+  contents: read
+  packages: write
+concurrency: { group: ci-${{ github.ref }}, cancel-in-progress: true }
+
+jobs:
+  test:
+    name: Lint + unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with: { python-version: "3.12", enable-cache: true }
+      - run: uv venv && uv pip sync requirements/dev.txt
+      - run: uv run --no-sync ruff check src tests tools
+      - run: uv run --no-sync pytest -q
+
+  quality-gate:
+    name: Model quality gate (must match or beat production)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with: { python-version: "3.12", enable-cache: true }
+      - run: uv venv && uv pip sync requirements/pipeline.txt
+      - name: Cache dataset
+        uses: actions/cache@v4
+        with: { path: data/creditcard.csv, key: creditcard-33a178be }
+      - name: Train a candidate with this commit's code and compare with production
+        run: PYTHONPATH=src uv run --no-sync python tools/quality_gate.py
+      - uses: actions/upload-artifact@v4
+        with: { name: quality-gate, path: reports/quality_gate.json }
+
+  image:
+    name: Docker image + latency SLO
+    needs: [test, quality-gate]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: fraudshield:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Run the container and check health
+        run: |
+          docker run -d --name fs -p 8000:8000 fraudshield:ci
+          for i in $(seq 30); do curl -fs localhost:8000/readyz && break; sleep 1; done
+          curl -fs localhost:8000/readyz
+      - name: Load test (p99 must stay under 10 ms)
+        run: |
+          pip install httpx numpy
+          python tools/loadtest.py --url http://localhost:8000 --requests 3000 --concurrency 4 --budget-ms 10 --out loadtest.json
+          echo '### Load test' >> $GITHUB_STEP_SUMMARY; echo '```json' >> $GITHUB_STEP_SUMMARY; cat loadtest.json >> $GITHUB_STEP_SUMMARY; echo '```' >> $GITHUB_STEP_SUMMARY
+      - name: Push to GitHub Container Registry
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+          IMG=ghcr.io/$(echo "${{ github.repository_owner }}" | tr A-Z a-z)/fraudshield
+          docker tag fraudshield:ci $IMG:latest && docker tag fraudshield:ci $IMG:${GITHUB_SHA::7}
+          docker push $IMG:latest && docker push $IMG:${GITHUB_SHA::7}
+
+  kind:
+    name: Deploy to a kind cluster with Helm
+    needs: image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with: { context: ., load: true, tags: "fraudshield:kind", cache-from: type=gha }
+      - uses: helm/kind-action@v1
+        with: { cluster_name: fraudshield }
+      - run: kind load docker-image fraudshield:kind --name fraudshield
+      - run: |
+          helm install fs deploy/helm/fraudshield --set image.repository=fraudshield --set image.tag=kind --set image.pullPolicy=Never --wait --timeout 180s
+          kubectl get pods -o wide
+          kubectl port-forward svc/fs-fraudshield 8080:80 & sleep 3
+          curl -fs localhost:8080/readyz
+          curl -fs -X POST localhost:8080/v1/predict -H 'content-type: application/json' \
+            -d '{"Time":1000,"Amount":12.5,"V1":0,"V2":0,"V3":0,"V4":0,"V5":0,"V6":0,"V7":0,"V8":0,"V9":0,"V10":0,"V11":0,"V12":0,"V13":0,"V14":0,"V15":0,"V16":0,"V17":0,"V18":0,"V19":0,"V20":0,"V21":0,"V22":0,"V23":0,"V24":0,"V25":0,"V26":0,"V27":0,"V28":0}'

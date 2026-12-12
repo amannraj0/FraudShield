@@ -1,0 +1,28 @@
+groups:
+  - name: fraudshield
+    rules:
+      - alert: FraudShieldInputDrift
+        expr: fraudshield_drift_share >= 0.15
+        for: 2m
+        labels: { severity: warning }
+        annotations:
+          summary: "{{ $value | humanizePercentage }} of model inputs have drifted (PSI >= 0.25)"
+          runbook: "Run the monitoring flow; if Evidently confirms, retraining starts automatically."
+      - alert: FraudShieldScoreDrift
+        expr: fraudshield_score_psi >= 0.25
+        for: 2m
+        labels: { severity: warning }
+        annotations:
+          summary: "Fraud-score distribution moved (PSI {{ $value }})"
+      - alert: FraudShieldLatencyP99
+        expr: histogram_quantile(0.99, sum by (le) (rate(fraudshield_http_request_duration_seconds_bucket{route="/v1/predict"}[5m]))) > 0.010
+        for: 5m
+        labels: { severity: page }
+        annotations:
+          summary: "p99 /v1/predict latency above the 10 ms SLO"
+      - alert: FraudShieldInvalidRequests
+        expr: rate(fraudshield_invalid_requests_total[5m]) > 1
+        for: 5m
+        labels: { severity: warning }
+        annotations:
+          summary: "Clients are sending malformed transactions"

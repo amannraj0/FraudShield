@@ -1,0 +1,6 @@
+apiVersion: v2
+name: fraudshield
+description: Real-time fraud scoring API with shadow / canary routing between model versions
+type: application
+version: 1.0.0
+appVersion: "1.0.0"

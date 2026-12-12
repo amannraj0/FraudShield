@@ -1,0 +1,104 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque/standard.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+@theme {
+  /* light page */
+  --color-paper: #f4f6fb;
+  --color-card: #ffffff;
+  --color-ink: #0e1a33;
+  --color-ink-2: #3a4763;
+  --color-muted: #66728c;
+  --color-line: #dfe4ef;
+  --color-violet: #5b3df5;
+  --color-violet-2: #7b61ff;
+  --color-violet-soft: #ece8ff;
+  /* status (reserved) */
+  --color-ok: #0e9f6e;
+  --color-ok-soft: #e3f6ee;
+  --color-risk: #e5484d;
+  --color-risk-soft: #fdecec;
+  /* chart series: validated (light #5B3DF5 / #E08A00, dark #9580FF / #D9822A) */
+  --color-v2: #5b3df5;
+  --color-v1: #e08a00;
+  --color-base: #9aa3b8;
+  /* control room (dark sections) */
+  --color-night: #0b1430;
+  --color-night-2: #111c3d;
+  --color-night-3: #18254d;
+  --color-night-line: #26355f;
+  --color-frost: #e6ebf7;
+  --color-haze: #96a3c4;
+  --color-v2d: #9580ff;
+  --color-v1d: #d9822a;
+  --color-okd: #34c38f;
+  --color-riskd: #ff6b6f;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Geist Variable", ui-sans-serif, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body { margin: 0; min-height: 100vh; overflow-x: hidden; }
+::selection { background: color-mix(in oklab, var(--color-violet) 22%, transparent); }
+:focus-visible { outline: 2px solid var(--color-violet); outline-offset: 3px; border-radius: 6px; }
+
+.display { font-family: var(--font-display); font-variation-settings: "wdth" 88, "opsz" 72; font-weight: 640; letter-spacing: -0.035em; line-height: 0.96; }
+.display-2 { font-family: var(--font-display); font-variation-settings: "wdth" 92, "opsz" 48; font-weight: 600; letter-spacing: -0.025em; line-height: 1.04; }
+.tabular { font-variant-numeric: tabular-nums; }
+.code { font-family: var(--font-mono); font-size: 12.5px; line-height: 1.7; }
+.scroll-thin { scrollbar-width: thin; scrollbar-color: var(--color-night-line) transparent; }
+
+/* hero backdrop: a field of faint transaction ticks */
+.ticks { background-image: radial-gradient(color-mix(in oklab, var(--color-ink) 14%, transparent) 1px, transparent 1.2px); background-size: 26px 26px;
+  mask-image: radial-gradient(ellipse 70% 60% at 70% 35%, #000 20%, transparent 75%); }
+.orb { position: absolute; border-radius: 50%; filter: blur(90px); pointer-events: none; }
+
+.night-grid { background-image: linear-gradient(to right, color-mix(in oklab, var(--color-night-line) 60%, transparent) 1px, transparent 1px),
+  linear-gradient(to bottom, color-mix(in oklab, var(--color-night-line) 60%, transparent) 1px, transparent 1px); background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 80%); }
+
+/* rotating light around the live console */
+@property --angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+.halo-border { border: 1.5px solid transparent;
+  background: linear-gradient(var(--color-night), var(--color-night)) padding-box,
+    conic-gradient(from var(--angle), var(--color-night-line) 0deg, #9580ff 50deg, var(--color-night-line) 110deg, var(--color-night-line) 190deg, #34c38f 240deg, var(--color-night-line) 300deg) border-box; }
+
+.shine { background: linear-gradient(105deg, var(--color-ink) 30%, var(--color-violet) 45%, #b6a8ff 52%, var(--color-ink) 66%); background-size: 260% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+.grain::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 70; opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+.marquee { mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.marquee-track { display: flex; width: max-content; gap: 3.5rem; }
+
+input[type="range"].slider { -webkit-appearance: none; appearance: none; height: 6px; border-radius: 999px; background: linear-gradient(to right, var(--color-violet) var(--p, 50%), var(--color-line) var(--p, 50%)); }
+input[type="range"].slider::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 2px solid var(--color-violet); box-shadow: 0 2px 6px rgb(14 26 51 / 0.18); cursor: grab; }
+input[type="range"].slider::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 2px solid var(--color-violet); cursor: grab; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .halo-border { animation: halo-spin 7s linear infinite; }
+  @keyframes halo-spin { to { --angle: 360deg; } }
+  .shine { animation: shine 8s ease-in-out infinite; }
+  @keyframes shine { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+  .marquee-track { animation: marquee 40s linear infinite; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  .orb-a { animation: float-a 22s ease-in-out infinite alternate; }
+  .orb-b { animation: float-b 26s ease-in-out infinite alternate; }
+  @keyframes float-a { to { transform: translate(8vw, 6vh) scale(1.15); } }
+  @keyframes float-b { to { transform: translate(-6vw, 8vh) scale(0.9); } }
+  .live-dot { animation: live 1.8s ease-out infinite; }
+  @keyframes live { 0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-ok) 55%, transparent); } 100% { box-shadow: 0 0 0 9px transparent; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

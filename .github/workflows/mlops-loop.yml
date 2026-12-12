@@ -1,0 +1,53 @@
+name: MLOps loop
+# Weekly (or on demand): replay traffic -> Evidently drift report -> if triggered,
+# retrain -> quality gate -> canary -> promote, then commit the new registry state.
+# The push to main redeploys the API on Render automatically.
+on:
+  schedule: [{ cron: "17 3 * * 1" }]
+  workflow_dispatch:
+    inputs:
+      scenario:
+        description: "full = reset and run initial training, then monitoring; monitor = monitoring only"
+        default: full
+        type: choice
+        options: [full, monitor]
+permissions: { contents: write }
+concurrency: { group: mlops-loop, cancel-in-progress: false }
+
+jobs:
+  loop:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with: { python-version: "3.12", enable-cache: true }
+      - run: uv venv && uv pip sync requirements/pipeline.txt
+      - uses: actions/cache@v4
+        with: { path: data/creditcard.csv, key: creditcard-33a178be }
+      - name: Run the Prefect flows
+        env: { PYTHONPATH: src, PREFECT_LOGGING_LEVEL: INFO, FRAUDSHIELD_ARTIFACT_ROOT: /mlops/artifacts }
+        run: |
+          if [ "${{ inputs.scenario || 'full' }}" = "full" ]; then
+            rm -rf mlops serving_model reports/drift
+          fi
+          mkdir -p mlops && sudo ln -sfn "$PWD/mlops" /mlops
+          if [ "${{ inputs.scenario || 'full' }}" = "full" ]; then
+            uv run --no-sync python -m fraudshield.pipelines.training --scenario initial
+          fi
+          uv run --no-sync python -m fraudshield.pipelines.monitoring --tag drift | tee loop.json
+      - name: Summary
+        run: |
+          python - <<'PY' >> $GITHUB_STEP_SUMMARY
+          import json
+          print("## MLOps loop\n")
+          for e in json.load(open("mlops/history.json")):
+              print(f"- **{e['kind']}** " + ", ".join(f"{k}={v}" for k, v in e.items() if k not in ("kind", "at", "run_id"))[:300])
+          PY
+      - name: Commit registry, bundle and reports
+        run: |
+          git config user.name "fraudshield-bot"
+          git config user.email "fraudshield-bot@users.noreply.github.com"
+          git add mlops serving_model reports
+          git diff --cached --quiet && echo "nothing changed" && exit 0
+          git commit -m "mlops: drift check and retraining $(date -u +%F)"
+          git push

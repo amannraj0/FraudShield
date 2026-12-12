@@ -1,0 +1,8 @@
+# Runtime of the scoring API only (kept small for a fast, slim image)
+fastapi
+uvicorn[standard]
+pydantic>=2
+lightgbm
+numpy
+pandas<3
+prometheus-client

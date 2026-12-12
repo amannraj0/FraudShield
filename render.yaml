@@ -1,0 +1,12 @@
+# Render Blueprint: one free Docker web service that serves the API and the website.
+services:
+  - type: web
+    name: fraudshield
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: FRAUDSHIELD_ROUTING
+        value: shadow

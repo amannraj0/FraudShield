@@ -1,0 +1,38 @@
+# The whole loop on your laptop:
+#   docker compose up --build
+#   API + website  http://localhost:8000      Grafana  http://localhost:3000 (anonymous viewer)
+#   MLflow UI      http://localhost:5000      Prometheus http://localhost:9090
+#   then: python tools/replay.py --segment shifted   (watch the drift panels turn red)
+services:
+  api:
+    build: .
+    image: ghcr.io/amannraj0/fraudshield:latest
+    ports: ["8000:8000"]
+    environment:
+      FRAUDSHIELD_ROUTING: shadow
+    restart: unless-stopped
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v3.18.1
+    command: mlflow ui --host 0.0.0.0 --port 5000 --backend-store-uri sqlite:////mlops/mlflow.db --default-artifact-root /mlops/artifacts
+    volumes: ["./mlops:/mlops"]
+    ports: ["5000:5000"]
+
+  prometheus:
+    image: prom/prometheus:v3.1.0
+    volumes:
+      - ./deploy/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./deploy/prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
+    ports: ["9090:9090"]
+
+  grafana:
+    image: grafana/grafana:11.4.0
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/fraudshield.json
+    volumes:
+      - ./deploy/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./deploy/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["3000:3000"]
+    depends_on: [prometheus]

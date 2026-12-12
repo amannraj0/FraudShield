@@ -1,0 +1,7 @@
+# Training, registry, orchestration and drift monitoring
+-r serve.in
+scikit-learn
+mlflow>=3.18
+prefect>=3
+evidently>=0.7
+pyarrow

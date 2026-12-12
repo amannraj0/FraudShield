@@ -1,0 +1,10 @@
+.venv
+**/node_modules
+web/dist
+data/*.csv
+mlops/
+**/__pycache__
+.git
+.github
+docs/
+*.zip
