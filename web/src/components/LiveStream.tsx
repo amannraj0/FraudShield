@@ -61,7 +61,7 @@ export function LiveStream({ ready }: { ready: boolean }) {
 
   return (
     <div ref={box} className="halo-border relative rounded-[22px] bg-night text-frost shadow-[0_30px_80px_-30px_rgb(14_26_51/0.55)]">
-      <div className="flex items-center justify-between gap-3 border-b border-night-line px-5 py-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-night-line px-5 py-3.5">
         <div className="flex items-center gap-2.5 text-[13px]">
           <span className={`live-dot h-2 w-2 rounded-full ${ready ? "bg-okd" : "bg-haze"}`} />
           <span className="font-medium">{ready ? "Live: scoring held-out transactions" : "Waking up the free server…"}</span>
@@ -69,7 +69,7 @@ export function LiveStream({ ready }: { ready: boolean }) {
         <div role="tablist" aria-label="Traffic" className="flex rounded-full bg-night-2 p-0.5 text-[12px]">
           {(["normal", "shifted"] as const).map((s) => (
             <button key={s} role="tab" aria-selected={segment === s} onClick={() => setSegment(s)}
-              className={`relative rounded-full px-3 py-1 transition-colors ${segment === s ? "text-night" : "text-haze hover:text-frost"}`}>
+              className={`relative whitespace-nowrap rounded-full px-3 py-1 transition-colors ${segment === s ? "text-night" : "text-haze hover:text-frost"}`}>
               {segment === s && <motion.span layoutId="seg" className="absolute inset-0 rounded-full bg-frost" transition={{ type: "spring", stiffness: 400, damping: 32 }} />}
               <span className="relative">{s === "normal" ? "Normal traffic" : "After the shift"}</span>
             </button>

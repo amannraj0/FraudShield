@@ -12,7 +12,7 @@ export function Hero({ ready, summary }: { ready: boolean; summary: Summary | nu
       <div aria-hidden className="ticks absolute inset-0" />
       <div aria-hidden className="orb orb-a left-[48%] top-10 h-[420px] w-[420px] bg-violet/20" />
       <div aria-hidden className="orb orb-b right-[-6%] top-[40%] h-[360px] w-[360px] bg-ok/15" />
-      <div className="relative mx-auto grid max-w-[1240px] items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.05fr_1fr]">
+      <div className="relative mx-auto grid max-w-[1240px] items-center gap-14 px-5 sm:px-8 xl:grid-cols-[1.05fr_1fr]">
         <div>
           <motion.a href="#loop" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE }}
             className="mb-7 inline-flex items-center gap-2 rounded-full border border-line bg-card/80 py-1 pl-1 pr-3 text-[13px] text-ink-2 shadow-sm backdrop-blur">

@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://fraudshield.onrender.com"><b>Live demo</b></a> ·
+  <a href="https://fraudshield-hoh0.onrender.com"><b>Live demo</b></a> ·
   <a href="#-the-whole-idea-in-30-seconds">The idea in 30 seconds</a> ·
   <a href="#-results">Results</a> ·
   <a href="#-the-mlops-loop">The loop</a> ·
@@ -26,7 +26,7 @@ proves the new model is better, and rolls it out with a canary**, with no human 
 
 <p align="center">
   <img src="docs/img/live-stream.gif" alt="The live API scoring real held-out transactions, then switching to traffic after the shift" width="640">
-  <br><sub>The <a href="https://fraudshield.onrender.com">live site</a> replays real held-out payments through the real API. After the switch to "after the shift", the badge shows frauds the old model would have missed.</sub>
+  <br><sub>The <a href="https://fraudshield-hoh0.onrender.com">live site</a> replays real held-out payments through the real API. After the switch to "after the shift", the badge shows frauds the old model would have missed.</sub>
 </p>
 
 ---
@@ -260,7 +260,7 @@ helm install fs deploy/helm/fraudshield --set routing.mode=shadow
 ### The API
 
 ```bash
-curl -X POST https://fraudshield.onrender.com/v1/predict?explain=true \
+curl -X POST https://fraudshield-hoh0.onrender.com/v1/predict?explain=true \
   -H 'content-type: application/json' \
   -d '{"Time": 41234, "Amount": 149.62, "V1": -1.36, "V2": -0.07, "V3": 2.54, "V4": 1.38, "V5": -0.34, "V6": 0.46,
        "V7": 0.24, "V8": 0.10, "V9": 0.36, "V10": 0.09, "V11": -0.55, "V12": -0.62, "V13": -0.99, "V14": -0.31,
@@ -337,7 +337,7 @@ web/                 React + Vite + Tailwind + Motion website
 ## 🎯 For interviewers
 
 **Five-minute tour**
-1. Open the [live site](https://fraudshield.onrender.com) (the free server may take ~50 s to wake). Switch the stream to "After the shift".
+1. Open the [live site](https://fraudshield-hoh0.onrender.com) (the free server may take ~50 s to wake). Switch the stream to "After the shift".
 2. Read [`gate.py`](src/fraudshield/gate.py) (60 lines) and the [gate step in CI](.github/workflows/ci.yml).
 3. Read `replay_and_detect` in [`pipelines/core.py`](src/fraudshield/pipelines/core.py): three independent retraining triggers.
 4. Skim [`serving/app.py`](src/fraudshield/serving/app.py): validation, shadow/canary routing, metrics.
