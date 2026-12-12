@@ -99,9 +99,9 @@ export function LiveStream({ ready }: { ready: boolean }) {
                 <span className="min-w-0">
                   <span className="tabular font-medium">{eur(txn.Amount)}</span>
                   <span className="ml-2 text-[11px] text-haze">#{txn.txn_id}</span>
-                  {txn.Class === 1 && <span className="ml-2 rounded bg-riskd/20 px-1.5 py-0.5 text-[10.5px] text-riskd">was fraud</span>}
+                  {txn.Class === 1 && <span className="ml-2 inline-block whitespace-nowrap rounded bg-riskd/20 px-1.5 py-0.5 text-[10.5px] text-riskd">fraud</span>}
                   {txn.Class === 1 && review && p.shadow && p.shadow.decision === "approve" && (
-                    <span className="ml-1.5 rounded bg-v1d/20 px-1.5 py-0.5 text-[10.5px] text-[#f0b06a]">old model missed it</span>
+                    <span title="The previous model (v1), scoring in shadow mode, would have approved this fraud" className="ml-1.5 inline-block whitespace-nowrap rounded bg-v1d/20 px-1.5 py-0.5 text-[10.5px] text-[#f0b06a]">v1 missed it</span>
                   )}
                 </span>
                 <span className="flex items-center justify-end gap-2">
@@ -136,7 +136,7 @@ export function LiveStream({ ready }: { ready: boolean }) {
       <p className="px-5 pb-3.5 pt-1 text-[11.5px] leading-relaxed text-haze">
         {segment === "normal"
           ? "Real transactions the model never trained on. The replay includes every fraud in the sample, so you see a few."
-          : `Same model, but the data has shifted: a new fraud ring and new spending patterns.${c.shadowMiss ? ` The previous model would have let ${c.shadowMiss} of these frauds through.` : ""}`}
+          : `Same model, but the data has shifted: a new fraud ring and new spending patterns.${c.shadowMiss ? ` "v1 missed it" marks frauds the previous model would have let through (${c.shadowMiss} so far).` : ""}`}
       </p>
     </div>
   );
