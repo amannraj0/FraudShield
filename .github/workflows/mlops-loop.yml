@@ -28,7 +28,9 @@ jobs:
         env: { PYTHONPATH: src, PREFECT_LOGGING_LEVEL: INFO, FRAUDSHIELD_ARTIFACT_ROOT: /mlops/artifacts }
         run: |
           if [ "${{ inputs.scenario || 'full' }}" = "full" ]; then
+            cp serving_model/benchmark.json /tmp/benchmark.json 2>/dev/null || true
             rm -rf mlops serving_model reports/drift
+            mkdir -p serving_model && cp /tmp/benchmark.json serving_model/ 2>/dev/null || true
           fi
           mkdir -p mlops && sudo ln -sfn "$PWD/mlops" /mlops
           if [ "${{ inputs.scenario || 'full' }}" = "full" ]; then

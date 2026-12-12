@@ -1,0 +1,10 @@
+{
+  "requests": 4000,
+  "concurrency": 4,
+  "errors": 0,
+  "throughput_rps": 1596.1,
+  "p50_ms": 2.18,
+  "p95_ms": 3.82,
+  "p99_ms": 4.34,
+  "model_p99_ms": 0.282
+}

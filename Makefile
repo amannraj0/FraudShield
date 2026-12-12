@@ -7,7 +7,9 @@ setup:            ## create the virtualenv with pinned dependencies
 	uv venv -p 3.12 && uv pip sync requirements/dev.txt && cd web && npm ci
 
 loop:             ## initial training -> drift check -> retrain -> gate -> canary -> promote
-	rm -rf mlops serving_model reports/drift && mkdir -p mlops && ln -sfn "$(CURDIR)/mlops" /mlops
+	cp serving_model/benchmark.json /tmp/fs-benchmark.json 2>/dev/null || true
+	rm -rf mlops serving_model reports/drift && mkdir -p mlops serving_model && ln -sfn "$(CURDIR)/mlops" /mlops
+	cp /tmp/fs-benchmark.json serving_model/benchmark.json 2>/dev/null || true
 	$(PY) -m fraudshield.pipelines.training --scenario initial
 	$(PY) -m fraudshield.pipelines.monitoring --tag drift
 
