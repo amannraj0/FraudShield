@@ -40,7 +40,7 @@ When the data changes, it notices, retrains, proves the new model is better, and
 
 ## 📌 Contents
 
-1. [The project in plain English](#-the-project-in-plain-english)
+1. [Overview](#-overview)
 2. [What happens to one payment](#-what-happens-to-one-payment)
 3. [Why models need looking after: drift](#-why-models-need-looking-after-drift)
 4. [The self-healing loop](#-the-self-healing-loop)
@@ -56,7 +56,7 @@ When the data changes, it notices, retrains, proves the new model is better, and
 
 ---
 
-## 🧭 The project in plain English
+## 🔎 Overview
 
 > No machine-learning knowledge needed. For a longer step-by-step version, read the **[beginner's guide](docs/EXPLAINED.md)**.
 
