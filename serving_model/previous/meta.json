@@ -3,8 +3,8 @@
   "aliases": [
     "previous"
   ],
-  "created_at": "2026-12-12T20:09:16.638000+00:00",
-  "exported_at": "2026-12-12T20:09:57.162736+00:00",
+  "created_at": "2026-12-14T19:22:06.975000+00:00",
+  "exported_at": "2026-12-14T19:22:47.006147+00:00",
   "features": [
     "V1",
     "V2",
@@ -56,7 +56,7 @@
     "gate_rows": 34177.0,
     "gate_threshold": 0.00388,
     "threshold": 0.003880020812875135,
-    "train_seconds": 2.2697386741638184,
+    "train_seconds": 2.2673919200897217,
     "valid_flagged": 129.0,
     "valid_fraud_amount": 5927.71,
     "valid_fraud_amount_caught": 5207.2,
@@ -93,7 +93,7 @@
     "train_rows": "170884",
     "valid_rows": "28480"
   },
-  "run_id": "1d23be8735a24f2f8233b5b03f441a20",
+  "run_id": "5706e99dbd50419f891cc9bd0ee963c4",
   "run_tags": {
     "data_rows": "284807",
     "data_sha256": "33a178be65174943a07d1736acf5898f6c8e1fa80950dbbe598c17eda968ec59",
@@ -103,7 +103,7 @@
   },
   "tags": {
     "gate": "passed",
-    "gate_reasons": "first model: PR-AUC 0.875 clears the floor 0.70 | p99 latency 0.056 ms is within 10.0 ms",
+    "gate_reasons": "first model: PR-AUC 0.875 clears the floor 0.70 | p99 latency 0.039 ms is within 10.0 ms",
     "scenario": "initial"
   },
   "threshold": 0.00388,
