@@ -3,8 +3,8 @@
   "aliases": [
     "production"
   ],
-  "created_at": "2026-12-21T10:40:18.587000+00:00",
-  "exported_at": "2026-12-21T10:40:25.165935+00:00",
+  "created_at": "2026-12-28T11:36:30.245000+00:00",
+  "exported_at": "2026-12-28T11:36:37.108833+00:00",
   "features": [
     "V1",
     "V2",
@@ -56,7 +56,7 @@
     "gate_rows": 25633.0,
     "gate_threshold": 0.000277,
     "threshold": 0.00027672661155706804,
-    "train_seconds": 8.588644027709961,
+    "train_seconds": 10.618384599685669,
     "valid_flagged": 41.0,
     "valid_fraud_amount": 2103.57,
     "valid_fraud_amount_caught": 2103.57,
@@ -93,7 +93,7 @@
     "train_rows": "251484",
     "valid_rows": "7690"
   },
-  "run_id": "f24c22df61c74872ae3aa523be1287e7",
+  "run_id": "852bf2ef735a4115888b2c3ba3d9fd82",
   "run_tags": {
     "data_rows": "284807",
     "data_sha256": "33a178be65174943a07d1736acf5898f6c8e1fa80950dbbe598c17eda968ec59",
@@ -103,7 +103,7 @@
   },
   "tags": {
     "gate": "passed",
-    "gate_reasons": "PR-AUC 0.789 beats production 0.321 (+0.467) | recall 1.00 vs production 0.58 | p99 latency 0.179 ms is within 10.0 ms",
+    "gate_reasons": "PR-AUC 0.789 beats production 0.321 (+0.467) | recall 1.00 vs production 0.58 | p99 latency 0.095 ms is within 10.0 ms",
     "scenario": "retrain"
   },
   "threshold": 0.000277,
