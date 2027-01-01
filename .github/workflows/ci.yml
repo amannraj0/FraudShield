@@ -34,7 +34,7 @@ jobs:
         with: { path: data/creditcard.csv, key: creditcard-33a178be }
       - name: Train a candidate with this commit's code and compare with production
         run: PYTHONPATH=src uv run --no-sync python tools/quality_gate.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: quality-gate, path: reports/quality_gate.json }
 
   image:
